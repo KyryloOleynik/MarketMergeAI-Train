@@ -1,0 +1,23 @@
+# Python кэш
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Данные и модели
+*.csv
+*.cbm
+*.bin
+*offsets.json
+*fashion_model.cfg
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+*__pycache__/
+
+# Дополнительно для Python-проектов (рекомендуется)
+venv/
+env/
+.pytest_cache/
+.coverage
+catboost_info/
