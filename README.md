@@ -5,14 +5,14 @@
 **MarketMergeAI-Train** is a toolkit for building, training, and optimizing machine learning models specifically for price prediction and e-commerce analytics. It streamlines the ML workflow from data collection to advanced model training.
 
 - Data preprocessing and feature engineering tools
-- Ready-to-use scripts for training CatBoost, XGBoost, LightGBM models
+- Ready-to-use scripts for training CatBoost and NER models
 - Dataset versioning and management
-- Model evaluation: RMSE, MAE, R-squared, cross-validation
+- Model evaluation: RMSE, R-squared
 - Experiment tracking and hyperparameter tuning
 
 ## Technologies
 
-- Python (Pandas, NumPy, Scikit-learn, CatBoost, XGBoost, LightGBM)
+- Python (Pandas, NumPy, Scikit-learn, CatBoost, spacy)
 - Jupyter Notebooks or command-line interface
 - Integration with MarketMerge prediction app
 
@@ -23,6 +23,7 @@
 git clone https://github.com/KyryloOleynik/MarketMergeAI-Train.git
 
 2. Install dependencies:
+
 pip install -r requirements.txt
 
 3. Run the starter notebook or CLI training script.
