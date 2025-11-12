@@ -35,11 +35,4 @@ pip install -r requirements.txt
 - Train and validate multiple ML models
 - Compare metric results and export the best model
 
-## Author
-
-- Kyrylo Oleynik  
-- Email: kirilovich.r.o@gmail.com
-
----
-
 **MarketMergeAI-Train** — accelerate machine learning for price analytics and forecasting.
