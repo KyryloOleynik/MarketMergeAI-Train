@@ -1,38 +1,22 @@
-# MarketMergeAI-Train — Machine Learning Training Toolkit
+# MarketMerge training pipeline
 
-## About
+Marketplace listings describe the same item in different ways. This project converts titles and seller-entered attributes into structured features for the [MarketMerge desktop app](https://github.com/RODIONOLIINYK/MarketMergeReleases).
 
-**MarketMergeAI-Train** is a toolkit for building, training, and optimizing machine learning models specifically for price prediction and e-commerce analytics. It streamlines the ML workflow from data collection to advanced model training.
+## Two modeling tasks
 
-- Data preprocessing and feature engineering tools
-- Ready-to-use scripts for training CatBoost and NER models
-- Dataset versioning and management
-- Model evaluation: RMSE, R-squared
-- Experiment tracking and hyperparameter tuning
+| Task | Inputs and output | Evaluation |
+|---|---|---|
+| [Product extraction](train_ner.py) | A multilingual spaCy pipeline identifies `MODEL` spans in listing titles. | Entity precision, recall and F1 |
+| [Price estimation](final%20dataset/training%20CatBoost/CatBoostModel.py) | A CatBoost regressor predicts the numeric `price` using features including condition, type, model and brand. | RMSE and R² |
 
-## Technologies
+## Read the pipeline
 
-- Python (Pandas, NumPy, Scikit-learn, CatBoost, spacy)
-- Jupyter Notebooks or command-line interface
-- Integration with MarketMerge prediction app
+1. Inspect the [size mapping](final%20dataset/sourses/converting_sizes_to_en.py) and [category normalization](final%20dataset/sourses/normalizing_types.py) to see how different marketplace conventions are reconciled.
+2. Compare the [training annotations](NER_learn_dataset/first_learn/dataset.py) with the [validation examples](NER_learn_dataset/first_learn/validate/dataset_validate.py). The [spaCy model metadata](fashion_model/meta.json) describes the exported pipeline.
+3. Follow the [price training script](final%20dataset/training%20CatBoost/CatBoostModel.py) from the CSV split through feature importance and export to `MarketMergeAI.cbm`.
 
-## Quick Start
+## Reproduction limits
 
-1. Clone the repository:
+The full listing CSV is external. The price script uses a local Windows path and GPU training. To adapt it, point `pd.read_csv` at your prepared CSV, supply the target and categorical fields above (including `brand2`), and select a compatible CatBoost device. Use an isolated environment and your own authorized data.
 
-git clone https://github.com/KyryloOleynik/MarketMergeAI-Train.git
-
-2. Install dependencies:
-
-pip install -r requirements.txt
-
-3. Run the starter notebook or CLI training script.
-
-## Usage Example
-
-- Load and clean your price data
-- Engineer features relevant for price prediction
-- Train and validate multiple ML models
-- Compare metric results and export the best model
-
-**MarketMergeAI-Train** — accelerate machine learning for price analytics and forecasting.
+The script uses a seeded 90/10 random split and monitors the 10% partition for early stopping. Its scores are validation estimates. For a final benchmark, reserve a separate test set and keep duplicates of each listing in the same split.
