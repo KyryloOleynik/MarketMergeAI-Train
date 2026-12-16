@@ -4,7 +4,9 @@
 
 Extract product names from listing titles and estimate clothing prices from structured attributes.
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![spaCy](https://img.shields.io/badge/spaCy-087EAC?logo=spacy&logoColor=white) ![CatBoost](https://img.shields.io/badge/CatBoost-B77906)
+[![Multilingual NER · spaCy](https://img.shields.io/badge/Multilingual%20NER-spaCy-345BB5)](train_ner.py#L8-L52) [![Price regression · CatBoost](https://img.shields.io/badge/Price%20regression-CatBoost-7547AD)](final%20dataset/training%20CatBoost/CatBoostModel.py#L17-L36) [![Training · GPU](https://img.shields.io/badge/Training-GPU-087A72)](#training)
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-414291?logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-C16810?logo=scikitlearn&logoColor=white)
 
 [Run the model](#try-the-entity-recognizer) · [Training](#training) · [Evaluation](#evaluation) · [Desktop app](https://github.com/RODIONOLIINYK/MarketMergeReleases)
 
